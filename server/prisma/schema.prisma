@@ -11,6 +11,7 @@ datasource db {
 model Brand {
   id        String    @id @default(uuid())
   name      String    @unique
+  image     String?   // ← ? optional
   perfume   Perfume[]
   createdAt DateTime  @default(now())
 }
@@ -19,6 +20,7 @@ model Perfume {
   id          String     @id @default(uuid())
   name        String
   description String
+  image       String?    // ← ? optional
   brandId     String
   brand       Brand      @relation(fields: [brandId], references: [id])
   variants    Variants[]

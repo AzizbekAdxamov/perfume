@@ -1,15 +1,15 @@
 FROM node:20-alpine
 
-WORKDIR  /server
+WORKDIR /server
 
+COPY package*.json .
 
-COPY package*.json . 
+RUN npm install
 
-RUN npm install 
+COPY . .
 
-COPY . . 
+RUN npx prisma generate
 
 EXPOSE 4000
 
-
-CMD sh -c "sleep 5 && npx prisma migrate dev --name init && npm run dev"
+CMD sh -c "sleep 10 && npx prisma migrate deploy && npm run dev"

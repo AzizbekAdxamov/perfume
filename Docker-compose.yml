@@ -19,7 +19,7 @@ services:
       -  /server/node_modules
     environment:
       PORT: 4000
-      DATABASE_URL: ${DATABASE_URL}
+      DATABASE_URL: "postgresql://postgres:qwerty123@postgres:5432/perfume?schema=public"
     networks:
       - app
       - app-db
@@ -27,6 +27,7 @@ services:
       - postgres
     ports:
       - "4000:4000"
+      - "5000:5000"
 
   postgres:
     image: postgres:16

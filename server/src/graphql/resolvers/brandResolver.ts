@@ -1,21 +1,26 @@
-import { brandService } from "../../services/brandService.ts";
+import { PrismaClient } from "../../generated/prisma/index.js";
 
-export const brandResolvers = {
+const prisma = new PrismaClient();
+
+export const BrandResolvers = {
   Query: {
-    books: () => "fdksl",
+    getBrands: async () => {
+      return await prisma.brand.findMany();
+    },
   },
   Mutation: {
-    createBrand: (_, {params}: {params: {name: string}}) => {
-      const newBrand = brandService.createBrand(params.name)
-      return newBrand
+    createBrand: async (_: any, { params }: { params: { name: string; image?: string } }) => {
+      return await prisma.brand.create({
+        data: { 
+          name: params.name,
+          image: params.image,
+        },
+      });
+    },
+    deleteBrand: async (_: any, { id }: { id: string }) => {
+      return await prisma.brand.delete({
+        where: { id },
+      });
     },
   },
 };
-
-
-
-
-
-
-
-
